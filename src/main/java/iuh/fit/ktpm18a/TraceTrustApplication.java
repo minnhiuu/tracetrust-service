@@ -8,13 +8,23 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
-public class Ktpm18aApplication {
+public class TraceTrustApplication {
 
 	public static void main(String[] args) {
-		Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
+		String userDir = System.getProperty("user.dir");
+		String dotenvDir = userDir.endsWith("tracetrust-service") ? "." : "./tracetrust-service";
+
+		Dotenv dotenv = Dotenv.configure()
+				.directory(dotenvDir)
+				.ignoreIfMissing()
+				.load();
+		
 		dotenv.entries().forEach(entry -> System.setProperty(entry.getKey(), entry.getValue()));
 
-		SpringApplication.run(Ktpm18aApplication.class, args);
+		SpringApplication.run(TraceTrustApplication.class, args);
 	}
+
+
+
 
 }

@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,6 +31,14 @@ public class DataInitializer implements CommandLineRunner {
     private final RoleRepository roleRepository;
     private final GroupRepository groupRepository;
     private final PasswordEncoder passwordEncoder;
+
+    @Value("${admin.email}")
+    private String adminEmail;
+
+    @Value("${admin.password}")
+    private String adminPassword;
+
+
 
     @Override
     public void run(String... args) {
@@ -84,15 +93,15 @@ public class DataInitializer implements CommandLineRunner {
 
         // 4. Create default admin Account if no accounts exist
         if (accountRepository.count() == 0) {
-            log.info("Creating default Admin Account...");
+            log.info("Creating default Admin Account: {}...", adminEmail);
             Account adminAccount = Account.builder()
-                    .email("admin@tracetrust.com")
-                    .password(passwordEncoder.encode("admin123456"))
+                    .email(adminEmail)
+                    .password(passwordEncoder.encode(adminPassword))
                     .employeeId("EMP001")
                     .groupIds(Collections.singletonList(adminGroup.getId()))
                     .build();
             accountRepository.save(adminAccount);
-            log.info("Database seeded successfully: admin@tracetrust.com / admin123456");
+            log.info("Database seeded successfully: {} / ******", adminEmail);
         }
     }
 }
