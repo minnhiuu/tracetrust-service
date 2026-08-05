@@ -1,0 +1,241 @@
+TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP HỒ CHÍ MINH
+KHOA: CÔNG NGHỆ THÔNG TIN 
+-----🙞🙜🕮🙞🙜-----
+Nguyễn Huỳnh Minh HiếuLê Minh Khoa
+Đề tài: ỨNG DỤNG CÔNG NGHỆ BLOCKCHAIN TRONG HỆ THỐNG CHUỖI CUNG ỨNG THỊT TƯƠI SỐNG TÍCH HỢP MÔ HÌNH AI
+Nhóm thực hiện: Nhóm 03
+Lớp: DHKTPM18A
+Giảng viên hướng dẫn: Tôn Long Phước
+LỜI CẢM ƠN
+Trong suốt quá trình học tập và thực hiện đề tài, nhóm chúng em đã nhận được nhiều sự quan tâm, hỗ trợ, hướng dẫn và động viên quý báu từ quý thầy cô, gia đình và bạn bè. Đây là nguồn động lực quan trọng giúp nhóm chúng em có thể hoàn thành báo cáo cũng như xây dựng hệ thống quản lý chuỗi cung ứng thịt tươi sống tích hợp Blockchain và mô hình AI đánh giá chiến lược tiêu dùng và cảnh báo chất lượng thịt.
+Trước hết, nhóm chúng em xin gửi lời cảm ơn chân thành và sâu sắc đến Thầy TS. Tôn Long Phước, giảng viên hướng dẫn, người đã tận tình định hướng, góp ý và hỗ trợ nhóm trong suốt quá trình nghiên cứu và thực hiện đề tài. Những chỉ dẫn của thầy không chỉ giúp nhóm chúng em hoàn thiện nội dung báo cáo và sản phẩm, mà còn giúp chúng em học hỏi thêm nhiều kiến thức, phương pháp làm việc và kinh nghiệm thực tiễn quý báu.
+Nhóm chúng em cũng xin trân trọng cảm ơn toàn thể quý thầy cô Khoa Công nghệ Thông tin – Trường Đại học Công nghiệp Thành phố Hồ Chí Minh đã truyền đạt cho chúng em nền tảng kiến thức chuyên môn trong suốt quá trình học tập. Những kiến thức đó là hành trang quan trọng để nhóm có thể vận dụng vào việc phân tích, thiết kế, xây dựng và hoàn thiện đề tài.
+Mặc dù nhóm đã cố gắng hoàn thiện báo cáo và sản phẩm một cách tốt nhất, nhưng do kiến thức và kinh nghiệm thực tế còn hạn chế, đề tài khó tránh khỏi những thiếu sót. Nhóm chúng em rất mong nhận được những ý kiến đóng góp quý báu từ quý thầy cô để đề tài được hoàn thiện hơn.
+Chúng em xin chân thành cảm ơn!
+TP. Hồ Chí Minh, ngày 05 tháng 06 năm 2026
+SINH VIÊN THỰC HIỆN
+Nguyễn Huỳnh Minh Hiếu  
+     Lê Minh Khoa
+NHẬN XÉT CỦA GIÁO VIÊN HƯỚNG DẪN
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+.............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+TP. Hồ Chí Minh, ngày 05 tháng 06 năm 2026
+           GIÁO VIÊN HƯỚNG DẪN
+NHẬN XÉT CỦA GIÁO VIÊN PHẢN BIỆN
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+..............................................................................................................................
+TP. Hồ Chí Minh, ngày 05 tháng 06 năm 2026
+GIÁO VIÊN PHẢN BIỆN\
+MỤC LỤC
+MỤC LỤC2
+DANH MỤC CÁC HÌNH VẼ3
+DANH MỤC CÁC BẢNG BIỂU4
+CHƯƠNG 1 : GIỚI THIỆU5
+1.1 Tổng quan5
+1.1.1 Vấn đề5
+1.1.2 Hiện trạng6
+1.2 Phạm vi đề tài8
+1.2.1 Mục tiêu tổng quát8
+1.2.2 Mục tiêu cụ thể8
+1.2.3 Đối tượng sử dụng9
+1.2.4. Phạm vi nghiệp vụ10
+1.2.5. Luồng nghiệp vụ chính10
+1.3 Mô tả yêu cầu chức năng10
+1.3.1 Yêu cầu chức năng10
+1.3.1 Yêu cầu phi chức năng10
+1.4 Ý nghĩa thực tiễn10
+1.5 Giải pháp thực hiện10
+CHƯƠNG 2 : CƠ SỞ LÝ THUYẾT11
+CHƯƠNG 3 : PHÂN TÍCH VÀ THIẾT KẾ12
+3.1 Phân tích yêu cầu bằng UML12
+3.1.1 Usecase tổng quát12
+3.1.2 Danh sách tác nhân và mô tả12
+Danh sách các tình huống hoạt động (Use cases)13
+Tình huống hoạt động15
+3.2 Class diagram15
+3.3 Architecture diagram15
+3.4 Deployment diagram15
+CHƯƠNG 4 : HIỆN THỰC16
+4.1 Cấu hình phần cứng, phần mềm16
+4.2 Giao diện của hệ thống16
+4.3 Kế hoạch và hiện thực kiểm thử hệ thống16
+Kế hoạch kiểm thử16
+Kiểm thử hệ thống16
+CHƯƠNG 5 : KẾT LUẬN17
+5.1 Kết quả đạt được17
+5.2 Hạn chế của đồ án17
+5.3 Hướng phát triển17
+TÀI LIỆU THAM KHẢO18
+DANH MỤC CÁC HÌNH VẼ
+Hình 2-1 Node.js development1
+DANH MỤC CÁC BẢNG BIỂU
+Bảng 3-1 Danh sách tác nhân và mô tả1
+Bảng 3-2 Danh sách các tình huống trong hệ thống1
+: GIỚI THIỆU 
+1.1 Tổng quan
+1.1.1 Vấn đề
+Thực phẩm bẩn và thịt tươi sống kém chất lượng đang là vấn nạn gây bất an cho xã hội. Dù nhu cầu sử dụng thực phẩm sạch rất cao,nhưng quy trình quản lý chuỗi cung ứng thịt hiện nay vẫn đối mặt với nhiều bất cập lớn:
+Thông tin bị đứt gãy và thiếu minh bạch: Chuỗi cung ứng trải qua nhiều khâu rời rạc (trang trại, lò mổ, kiểm dịch, vận chuyển, nhà bán lẻ). Dữ liệu hiện tại chủ yếu được ghi chép nội bộ hoặc thủ công, khiến người tiêu dùng và cơ quan chức năng không thể kiểm chứng được hành trình thực tế của miếng thịt.
+Dữ liệu dễ bị thao túng, làm giả: Các hệ thống quản lý tập trung truyền thống rất dễ bị can thiệp. Một mắt xích trong chuỗi hoàn toàn có thể sửa đổi nhật ký chăn nuôi, ngày giết mổ hoặc làm giả chứng nhận kiểm dịch để trục lợi. Khi xảy ra sự cố ngộ độc, việc truy cứu trách nhiệm cực kỳ khó khăn.
+Khó giám sát điều kiện vận chuyển: Thịt tươi sống đòi hỏi nghiêm ngặt về nhiệt độ bảo quản trong suốt quá trình vận chuyển. Việc thiếu công cụ giám sát thời gian thực khiến thông tin này bị bỏ ngỏ, dẫn đến nguy cơ thịt bị nhiễm khuẩn, ôi thiu trước khi đến tay người dùng nhưng vẫn được gắn mác "tươi ngon".
+Người tiêu dùng mất niềm tin: Thiếu một công cụ xác thực nhanh chóng và đáng tin cậy (như quét mã QR tại chỗ) khiến người mua hoàn toàn thụ động, phải chọn lựa dựa trên cảm tính. Doanh nghiệp làm ăn chân chính cũng không có cách nào để chứng minh năng lực và chất lượng sản phẩm của mình.
+1.1.2 Hiện trạng
+Trong những năm gần đây, nhu cầu tiêu thụ thịt tại Việt Nam tiếp tục duy trì ở mức cao, đặc biệt là thịt heo, thịt gia cầm và thịt bò. Theo số liệu năm 2025, sản lượng thịt lợn hơi của Việt Nam ước đạt khoảng 5,4 triệu tấn, tăng 3,9% so với năm trước; sản lượng thịt gia cầm đạt khoảng 2,6 triệu tấn, tăng 5,9%; sản lượng thịt bò đạt khoảng 499,1 nghìn tấn, tăng 1,7%. Điều này cho thấy ngành chăn nuôi và cung ứng thịt tươi sống vẫn là một lĩnh vực có quy mô lớn, liên quan trực tiếp đến đời sống người dân và an toàn thực phẩm quốc gia.
+Hiện nay, chuỗi cung ứng thịt tươi sống tại Việt Nam thường bao gồm nhiều khâu: trang trại chăn nuôi, thu mua, vận chuyển, giết mổ, kiểm dịch, phân phối tại chợ đầu mối, siêu thị, cửa hàng thực phẩm và bán lẻ đến người tiêu dùng. Ở mỗi khâu, dữ liệu về nguồn gốc vật nuôi, tình trạng kiểm dịch, thời gian giết mổ, điều kiện vận chuyển, nhiệt độ bảo quản và đơn vị phân phối đều có vai trò quan trọng. Tuy nhiên, trong thực tế, việc quản lý các dữ liệu này vẫn còn phân tán, chưa đồng bộ và chưa được số hóa đầy đủ trên toàn quốc.
+Một số địa phương lớn, đặc biệt là TP.HCM, đã từng triển khai hệ thống truy xuất nguồn gốc thịt heo, thịt gia cầm và trứng gia cầm bằng mã QR. Người tiêu dùng có thể quét mã để xem thông tin như trang trại, thời gian giết mổ, chợ đầu mối, chủ sạp, chợ bán lẻ hoặc tiểu thương. Hệ thống TE-FOOD được giới thiệu là đã vận hành tại TP.HCM từ năm 2016, hỗ trợ truy xuất chuỗi cung ứng cho số lượng lớn sản phẩm như heo, gia cầm và trứng hằng ngày từ nhiều tỉnh thành.
+Tuy nhiên, phạm vi áp dụng truy xuất nguồn gốc hiện nay vẫn chưa thật sự đồng đều giữa các địa phương và các loại hình kinh doanh. Các doanh nghiệp lớn, siêu thị, chuỗi cửa hàng thực phẩm sạch thường có điều kiện áp dụng mã QR, phần mềm quản lý kho, hệ thống hóa đơn và chứng từ điện tử. Ngược lại, nhiều hộ chăn nuôi nhỏ lẻ, cơ sở giết mổ quy mô nhỏ, tiểu thương tại chợ truyền thống vẫn chủ yếu quản lý bằng giấy tờ, sổ sách hoặc chứng từ rời rạc. Điều này khiến quá trình truy vết sản phẩm khi có sự cố về an toàn thực phẩm còn gặp nhiều khó khăn.
+Về phía Nhà nước, Việt Nam đã có định hướng thúc đẩy truy xuất nguồn gốc sản phẩm, hàng hóa. Năm 2019, Thủ tướng Chính phủ ban hành Quyết định số 100/QĐ-TTg phê duyệt Đề án triển khai, áp dụng và quản lý hệ thống truy xuất nguồn gốc. Mục tiêu của đề án là nâng cao hiệu quả quản lý nhà nước, hỗ trợ hội nhập quốc tế, bảo đảm chất lượng và an toàn sản phẩm hàng hóa.
+Đến năm 2024, Bộ Khoa học và Công nghệ ban hành Thông tư 02/2024/TT-BKHCN quy định về quản lý truy xuất nguồn gốc sản phẩm, hàng hóa. Thông tư này yêu cầu các tổ chức, cá nhân thực hiện truy xuất nguồn gốc phải tuân thủ tiêu chuẩn, công bố hệ thống truy xuất phù hợp và cập nhật dữ liệu kịp thời theo từng công đoạn sản xuất, kinh doanh nếu kết nối với Cổng thông tin truy xuất nguồn gốc quốc gia.
+Đối với lĩnh vực nông nghiệp, nông sản và thực phẩm, truy xuất nguồn gốc đang được xem là yêu cầu ngày càng quan trọng. Năm 2025, Thủ tướng Chính phủ ban hành Công điện số 150/CĐ-TTg về việc tăng cường truy xuất nguồn gốc, bảo đảm chất lượng và uy tín sản phẩm nông, lâm, thủy sản Việt Nam xuất khẩu. Điều này cho thấy truy xuất nguồn gốc không chỉ phục vụ thị trường trong nước mà còn là yêu cầu quan trọng để nâng cao năng lực cạnh tranh của sản phẩm Việt Nam trên thị trường quốc tế.
+Bên cạnh đó, hệ thống truy xuất nguồn gốc nông sản Việt Nam đã được ra mắt vào cuối năm 2025, hướng tới việc ghi nhận, quản lý và tra cứu thông tin nguồn gốc đối với sản phẩm nông, lâm, thủy sản trong suốt quá trình sản xuất, chế biến, vận chuyển và lưu thông trên thị trường. Hệ thống này gồm các hợp phần dành cho người tiêu dùng, doanh nghiệp sản xuất – cung ứng, đơn vị cung cấp giải pháp và cơ quan quản lý nhà nước.
+Mặc dù vậy, một vấn đề lớn trong thực tế là kết nối dữ liệu giữa các bên trong chuỗi cung ứng còn hạn chế. Sau hơn 5 năm triển khai Đề án 100, nhiều địa phương đã bước đầu triển khai truy xuất nguồn gốc, những việc liên thông dữ liệu giữa doanh nghiệp, địa phương, hệ thống quản lý ngành và nền tảng quốc gia vẫn được xem là một “nút thắt” lớn.
+Đối với chuỗi cung ứng thịt tươi sống, khó khăn còn đến từ đặc thù sản phẩm có thời gian bảo quản ngắn, yêu cầu kiểm soát nghiêm ngặt về vệ sinh, kiểm dịch, vận chuyển lạnh và điều kiện lưu thông. Nếu dữ liệu ở một khâu bị nhập sai, thiếu minh bạch hoặc bị chỉnh sửa, người tiêu dùng và cơ quan quản lý sẽ khó xác định chính xác nguồn gốc sản phẩm. Ngoài ra, khi xảy ra sự cố như thịt không rõ nguồn gốc, vi phạm kiểm dịch, sử dụng chất cấm hoặc mất an toàn thực phẩm, quá trình truy vết thủ công thường mất nhiều thời gian và phụ thuộc vào độ tin cậy của giấy tờ.
+Từ thực trạng trên, có thể thấy việc xây dựng một hệ thống quản lý chuỗi cung ứng thịt tươi sống ứng dụng Blockchain là cần thiết. Blockchain có thể giúp lưu lại các sự kiện quan trọng trong chuỗi cung ứng như thông tin trang trại, giết mổ, kiểm dịch, vận chuyển và bán lẻ theo dạng khó sửa đổi. Khi kết hợp với mã QR, người tiêu dùng có thể dễ dàng truy xuất lịch sử sản phẩm, còn doanh nghiệp và cơ quan quản lý có thêm công cụ để giám sát, xác minh và truy vết khi có sự cố.
+1.2 Phạm vi đề tài
+1.2.1 Mục tiêu tổng quát
+Xây dựng một hệ thống minh chứng khái niệm quản lý vòng đời lô thịt tươi sống từ trang trại đến cửa hàng; sử dụng Hyperledger Fabric để bảo đảm tính toàn vẹn và khả năng kiểm chứng; sử dụng AI để dự báo nhu cầu, đề xuất bổ sung tồn kho và lựa chọn kho phù hợp; đồng thời cung cấp Chatbot RAG để người dùng truy vấn dữ liệu bằng ngôn ngữ tự nhiên. 
+1.2.2 Mục tiêu cụ thể
+Quản lý các cơ sở, người dùng, sản phẩm, lô vật nuôi và lô thịt thành phẩm.
+Quản lý kiểm dịch, nhập kho, xuất kho, vận chuyển và tiếp nhận tại cửa hàng.
+Ghi các sự kiện truy xuất quan trọng lên Hyperledger Fabric.
+Sinh mã QR để người tiêu dùng tra cứu nguồn gốc và lịch sử lô hàng.
+Quản lý tồn kho theo cơ sở, sản phẩm và lô; lưu lịch sử nhập, xuất, bán, hủy và điều chỉnh.
+Dự báo nhu cầu ngắn hạn của từng sản phẩm tại từng cửa hàng.
+Cảnh báo thiếu hàng, dư hàng và lô sắp hết hạn.
+Đề xuất số lượng cần bổ sung và xếp hạng kho phù hợp.
+Cho phép người quản lý phê duyệt hoặc từ chối đề xuất AI.
+Cung cấp Chatbot RAG để hỏi về nguồn gốc, trạng thái lô, tồn kho, vận chuyển và lý do đề xuất.
+1.2.3 Đối tượng sử dụng
+Vai trò
+Trách nhiệm chính
+Quản trị viên hệ thống
+Quản lý tài khoản, phân quyền, cơ sở, sản phẩm, kho, cửa hàng và cấu hình hệ thống.
+Nhân viên trang trại
+Tạo lô vật nuôi, cập nhật nhật ký chăn nuôi và chuyển lô sang cơ sở giết mổ.
+Nhân viên giết mổ/chế biến
+Tiếp nhận lô vật nuôi, tạo lô thịt, ghi khối lượng, hạn sử dụng và gửi yêu cầu kiểm dịch.
+Nhân viên kiểm dịch
+Phê duyệt/từ chối lô, ghi chứng nhận và đưa sự kiện kiểm dịch lên blockchain.
+Nhân viên kho
+Xác nhận nhập/xuất, quản lý tồn kho, chuẩn bị hàng và xử lý hư hỏng/hết hạn.
+Tài xế
+Nhận chuyến, xác nhận lấy hàng, cập nhật trạng thái vận chuyển và xác nhận giao hàng.
+Nhân viên cửa hàng
+Xác nhận nhận hàng, ghi nhận bán hàng, import CSV và xem đề xuất bổ sung.
+Quản lý chuỗi cung ứng
+Theo dõi tồn kho, xem dự báo, duyệt đề xuất, tạo chuyến và theo dõi giao nhận.
+Người tiêu dùng
+Quét QR, xem lịch sử sản phẩm và đặt câu hỏi cho chatbot.
+1.2.4. Phạm vi nghiệp vụ
+Hệ thống tập trung vào chuỗi nghiệp vụ khép kín:
+Trang trại → Giết mổ/Chế biến → Kiểm dịch → Kho → AI dự báo & phân bổ → Vận chuyển → Cửa hàng → Người tiêu dùng
+1.2.5. Luồng nghiệp vụ chính
+1.       Trang trại tạo lô vật nuôi và cập nhật nhật ký cơ bản.
+2.       Cơ sở giết mổ tạo lô thịt thành phẩm và liên kết lô cha–con.
+3.       Đơn vị kiểm dịch phê duyệt hoặc từ chối lô.
+4.       Lô được nhập kho và quản lý tồn theo lô.
+5.       Cửa hàng phát sinh dữ liệu bán hàng và biến động tồn kho.
+6.       AI dự báo nhu cầu 3 hoặc 7 ngày tới.
+7.       Hệ thống tính số lượng cần bổ sung và xếp hạng các kho phù hợp.
+8.       Quản lý phê duyệt đề xuất và tạo chuyến vận chuyển.
+9.       Kho xuất hàng, tài xế vận chuyển, cửa hàng xác nhận nhận.
+10.   Các sự kiện bàn giao quan trọng được ghi lên blockchain.
+11.   Người tiêu dùng quét QR và hỏi chatbot về sản phẩm.
+1.3 Mô tả yêu cầu chức năng
+1.3.1 Yêu cầu chức năng
+1.3.1 Yêu cầu phi chức năng
+1.4 Ý nghĩa thực tiễn
+1.5 Giải pháp thực hiện
+: CƠ SỞ LÝ THUYẾT
+: PHÂN TÍCH VÀ THIẾT KẾ 
+3.1 Phân tích yêu cầu bằng UML
+3.1.1 Usecase tổng quát
+3.1.2 Danh sách tác nhân và mô tả
+Danh sách tác nhân và mô tả xem ở Bảng 3-1.
+Tác nhân
+Mô tả tác nhân
+Quản trị viên hệ thống 
+Người chịu trách nhiệm quản lý tài khoản, quyền truy cập và cấu hình người dùng trong hệ thống. 
+Nhân viên kho 
+Người phụ trách hàng hóa tại kho, chuẩn bị lô hàng và quản lý các thiết bị IoT được sử dụng trong quá trình vận chuyển. 
+Quản lý chuỗi cung ứng 
+Người giám sát toàn bộ hoạt động từ tạo đơn hàng, vận chuyển, theo dõi điều kiện bảo quản cho đến đánh giá chất lượng lô hàng. Đây là Actor có phạm vi nghiệp vụ rộng nhất. 
+Tài xế
+Người trực tiếp vận chuyển hàng hóa từ kho đến cửa hàng hoặc điểm nhận hàng. Tài xế sử dụng hệ thống để thực hiện và cập nhật chuyến được giao. 
+Nhân viên cửa hàng 
+Người tiếp nhận hàng hóa tại cửa hàng hoặc điểm phân phối cuối cùng và ghi nhận kết quả giao nhận. 
+Người tiêu dùng 
+Người mua hoặc người sử dụng sản phẩm. Đây là Actor bên ngoài doanh nghiệp, chủ yếu sử dụng các chức năng công khai để kiểm tra thông tin sản phẩm. 
+Bảng 3-1 Danh sách tác nhân và mô tả
+Danh sách các tình huống hoạt động (Use cases) 
+ID
+Tên Use case
+UC01
+UC02
+UC03
+UC04
+UC05
+UC06
+…
+Bảng 3-2 Danh sách các tình huống trong hệ thống
+Tình huống hoạt động
+Đặc tả use case.
+Activity diagram.
+Sequence diagram cho từng tình huống.
+3.2 Class diagram
+Mô hình lớp (Mô hình lớp đầy đủ + Mô hình lớp bao gồm các lớp Entity)
+3.3 Architecture diagram
+Mô hình kiến trúc hệ thống.
+3.4 Deployment diagram
+Mô hình triển khai hệ thống.
+: HIỆN THỰC
+4.1 Cấu hình phần cứng, phần mềm
+Ghi rõ thông tin sử dụng các dịch vụ nào của AWS để thực hiện đồ án.
+Cấu hình phần cứng, phần mềm của Server (nếu có).
+Cấu hình phần cứng, phần mềm của Client trong hệ thống (nếu có).
+4.2 Giao diện của hệ thống 
+Màn hình chức năng đã thực hiện.
+4.3 Kế hoạch và hiện thực kiểm thử hệ thống
+Kế hoạch kiểm thử
+Kiểm thử hệ thống 
+: KẾT LUẬN
+5.1 Kết quả đạt được
+5.2 Hạn chế của đồ án
+5.3 Hướng phát triển
+TÀI LIỆU THAM KHẢO
+Các tài liệu Tiếng Anh
+Kevin Faaborg & Sandro Pasquali - Mastering Node.js Second Edition – December 2017 
+David Herron, Diogo Resende & Valentin Bojinov - Node.js Complete Reference Guide – December 2018 
+Các tài liệu từ Internet
+https://nodejs.org/en/docs/
+https://expressjs.com/en/guide/routing.html

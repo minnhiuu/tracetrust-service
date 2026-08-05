@@ -17,7 +17,9 @@ public final class AppConstants {
             "/auth/refresh",
             "/v3/api-docs/**",
             "/swagger-ui/**",
-            "/swagger-ui.html"
+            "/swagger-ui.html",
+            "/api/v1/signatures/**",
+            "/signatures/**"
     };
 
     // Default API response codes and messages

@@ -20,6 +20,9 @@ public enum ErrorCode {
     TOKEN_REQUIRED(1014, "Token is required", HttpStatus.BAD_REQUEST),
     REFRESH_TOKEN_REQUIRED(1015, "Refresh token is required", HttpStatus.BAD_REQUEST),
     INVALID_REFRESH_TOKEN(1016, "Invalid refresh token", HttpStatus.BAD_REQUEST),
+    TRANSACTION_NOT_FOUND(2001, "Signature transaction not found", HttpStatus.NOT_FOUND),
+    SIGNING_FAILED(2002, "Digital signing process failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    FILE_NOT_FOUND(2003, "PDF file not found", HttpStatus.NOT_FOUND),
     ;
 
     ErrorCode(int code, String message, HttpStatusCode statusCode) {
