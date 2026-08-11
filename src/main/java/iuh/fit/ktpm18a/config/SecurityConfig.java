@@ -30,6 +30,7 @@ public class SecurityConfig {
 
         httpSecurity.authorizeHttpRequests(request -> request
                 .requestMatchers(AppConstants.PUBLIC_ENDPOINTS).permitAll()
+                .requestMatchers("/batches/**").permitAll()
                 .anyRequest().authenticated());
 
         httpSecurity.sessionManagement(session -> session
