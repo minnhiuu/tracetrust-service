@@ -1,0 +1,156 @@
+syntax = "proto3";
+
+package iuh.fit.ktpm18a.grpc;
+
+option java_multiple_files = true;
+option java_package = "iuh.fit.ktpm18a.grpc";
+option java_outer_classname = "MeatBatchProto";
+
+// Entity definition matching the blockchain data structure
+message MeatBatchResponse {
+  string batch_id = 1;
+  string farm_id = 2;
+  string animal_type = 3;
+  string quantity = 4;
+  string current_owner = 5;
+  string current_owner_msp = 6;
+  string status = 7;
+  string created_at = 8;
+  string updated_at = 9;
+  string health_record = 10;
+  string veterinary_result = 11;
+  string inspection_result = 12;
+  string transport_info = 13;
+  string slaughter_info = 14;
+  string package_info = 15;
+  string recall_reason = 16;
+}
+
+// Request and Response message types for each operation
+message BatchIdRequest {
+  string batch_id = 1;
+}
+
+message BatchExistsResponse {
+  bool exists = 1;
+}
+
+message BatchHistoryResponse {
+  string history_json = 1; // Returns history of modifications as a serialized JSON list
+}
+
+message CreateBatchRequest {
+  string batch_id = 1;
+  string farm_id = 2;
+  string animal_type = 3;
+  string quantity = 4;
+  string current_owner = 5;
+  string created_at = 6;
+}
+
+message UpdateHealthRecordRequest {
+  string batch_id = 1;
+  string health_record = 2;
+}
+
+message VerifyHealthRequest {
+  string batch_id = 1;
+  string result = 2;
+}
+
+message InspectMeatRequest {
+  string batch_id = 1;
+  string result = 2;
+}
+
+message AcceptTransportRequest {
+  string batch_id = 1;
+  string transport_info = 2;
+}
+
+message TransportToRetailRequest {
+  string batch_id = 1;
+  string transport_info = 2;
+}
+
+message ReceiveAtSlaughterRequest {
+  string batch_id = 1;
+  string slaughter_id = 2;
+}
+
+message RecordSlaughterRequest {
+  string batch_id = 1;
+  string slaughter_info = 2;
+}
+
+message PackageMeatRequest {
+  string batch_id = 1;
+  string package_info = 2;
+}
+
+message ReceiveWholesaleRequest {
+  string batch_id = 1;
+  string wholesale_id = 2;
+}
+
+message ReceiveRetailRequest {
+  string batch_id = 1;
+  string retail_id = 2;
+}
+
+message SuspendBatchRequest {
+  string batch_id = 1;
+  string reason = 2;
+}
+
+message RecallBatchRequest {
+  string batch_id = 1;
+  string reason = 2;
+}
+
+message ReleaseBatchRequest {
+  string batch_id = 1;
+  string target_status = 2;
+}
+
+// gRPC Service exposing all Meat Smart Contract endpoints
+service MeatBatchService {
+  // Query operations
+  rpc BatchExists(BatchIdRequest) returns (BatchExistsResponse);
+  rpc GetBatch(BatchIdRequest) returns (MeatBatchResponse);
+  rpc GetBatchHistory(BatchIdRequest) returns (BatchHistoryResponse);
+
+  // Farm operations
+  rpc CreateBatch(CreateBatchRequest) returns (MeatBatchResponse);
+  rpc UpdateHealthRecord(UpdateHealthRecordRequest) returns (MeatBatchResponse);
+  rpc RequestTransport(BatchIdRequest) returns (MeatBatchResponse);
+
+  // Veterinary operations
+  rpc VerifyHealth(VerifyHealthRequest) returns (MeatBatchResponse);
+  rpc InspectMeat(InspectMeatRequest) returns (MeatBatchResponse);
+
+  // Transport operations
+  rpc AcceptTransport(AcceptTransportRequest) returns (MeatBatchResponse);
+  rpc DeliverToSlaughter(BatchIdRequest) returns (MeatBatchResponse);
+  rpc TransportToRetail(TransportToRetailRequest) returns (MeatBatchResponse);
+  rpc DeliverToRetail(BatchIdRequest) returns (MeatBatchResponse);
+
+  // Slaughter operations
+  rpc ReceiveAtSlaughter(ReceiveAtSlaughterRequest) returns (MeatBatchResponse);
+  rpc RecordSlaughter(RecordSlaughterRequest) returns (MeatBatchResponse);
+  rpc PackageMeat(PackageMeatRequest) returns (MeatBatchResponse);
+  rpc TransferToWholesale(BatchIdRequest) returns (MeatBatchResponse);
+
+  // Wholesale operations
+  rpc ReceiveWholesale(ReceiveWholesaleRequest) returns (MeatBatchResponse);
+
+  // Retail operations
+  rpc ReceiveRetail(ReceiveRetailRequest) returns (MeatBatchResponse);
+  rpc PutOnShelf(BatchIdRequest) returns (MeatBatchResponse);
+  rpc SellProduct(BatchIdRequest) returns (MeatBatchResponse);
+
+  // Regulator operations
+  rpc SuspendBatch(SuspendBatchRequest) returns (MeatBatchResponse);
+  rpc RecallBatch(RecallBatchRequest) returns (MeatBatchResponse);
+  rpc ReleaseBatch(ReleaseBatchRequest) returns (MeatBatchResponse);
+}
