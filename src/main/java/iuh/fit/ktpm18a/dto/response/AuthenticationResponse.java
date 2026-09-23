@@ -12,4 +12,12 @@ import lombok.NoArgsConstructor;
 public class AuthenticationResponse {
     private String token;
     private String refreshToken;
+    private String accountId;
+    private String email;
+    private String fullName;
+    private String organizationId;
+    private String organizationCode;
+    private String roleInOrganization;
+    private String fabricMspId;
+    private String smartCaStatus;
 }

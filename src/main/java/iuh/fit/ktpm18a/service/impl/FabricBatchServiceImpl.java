@@ -1,5 +1,6 @@
 package iuh.fit.ktpm18a.service.impl;
 
+import iuh.fit.ktpm18a.fabric.FabricConnectionManager;
 import iuh.fit.ktpm18a.service.FabricBatchService;
 import lombok.RequiredArgsConstructor;
 import org.hyperledger.fabric.client.Contract;
@@ -12,15 +13,17 @@ import java.nio.charset.StandardCharsets;
 @RequiredArgsConstructor
 public class FabricBatchServiceImpl implements FabricBatchService {
 
-    private final Contract meatContract;
+    private final FabricConnectionManager fabricConnectionManager;
 
-    private String evaluate(String transactionName, String... args) throws GatewayException {
+    private String evaluate(String fabricMspId, String transactionName, String... args) throws GatewayException {
+        Contract meatContract = fabricConnectionManager.getContract(fabricMspId);
         byte[] result = meatContract.evaluateTransaction("MeatContract:" + transactionName, args);
         return new String(result, StandardCharsets.UTF_8);
     }
 
-    private String submit(String transactionName, String... args) throws GatewayException {
+    private String submit(String fabricMspId, String transactionName, String... args) throws GatewayException {
         try {
+            Contract meatContract = fabricConnectionManager.getContract(fabricMspId);
             byte[] result = meatContract.submitTransaction("MeatContract:" + transactionName, args);
             return new String(result, StandardCharsets.UTF_8);
         } catch (GatewayException e) {
@@ -31,118 +34,118 @@ public class FabricBatchServiceImpl implements FabricBatchService {
     }
 
     @Override
-    public boolean batchExists(String batchId) throws GatewayException {
-        String result = evaluate("batchExists", batchId);
+    public boolean batchExists(String fabricMspId, String batchId) throws GatewayException {
+        String result = evaluate(fabricMspId, "batchExists", batchId);
         return Boolean.parseBoolean(result);
     }
 
     @Override
-    public String getBatch(String batchId) throws GatewayException {
-        return evaluate("getBatch", batchId);
+    public String getBatch(String fabricMspId, String batchId) throws GatewayException {
+        return evaluate(fabricMspId, "getBatch", batchId);
     }
 
     @Override
-    public String getBatchHistory(String batchId) throws GatewayException {
-        return evaluate("getBatchHistory", batchId);
+    public String getBatchHistory(String fabricMspId, String batchId) throws GatewayException {
+        return evaluate(fabricMspId, "getBatchHistory", batchId);
     }
 
     @Override
-    public String createBatch(String batchId, String farmId, String animalType, String quantity, String currentOwner, String createdAt) throws GatewayException {
-        return submit("createBatch", batchId, farmId, animalType, quantity, currentOwner, createdAt);
+    public String createBatch(String fabricMspId, String batchId, String farmId, String animalType, String quantity, String currentOwner, String createdAt) throws GatewayException {
+        return submit(fabricMspId, "createBatch", batchId, farmId, animalType, quantity, currentOwner, createdAt);
     }
 
     @Override
-    public String updateHealthRecord(String batchId, String healthRecord) throws GatewayException {
-        return submit("updateHealthRecord", batchId, healthRecord);
+    public String updateHealthRecord(String fabricMspId, String batchId, String healthRecord) throws GatewayException {
+        return submit(fabricMspId, "updateHealthRecord", batchId, healthRecord);
     }
 
     @Override
-    public String requestTransport(String batchId) throws GatewayException {
-        return submit("requestTransport", batchId);
+    public String requestTransport(String fabricMspId, String batchId) throws GatewayException {
+        return submit(fabricMspId, "requestTransport", batchId);
     }
 
     @Override
-    public String verifyHealth(String batchId, String result) throws GatewayException {
-        return submit("verifyHealth", batchId, result);
+    public String verifyHealth(String fabricMspId, String batchId, String result) throws GatewayException {
+        return submit(fabricMspId, "verifyHealth", batchId, result);
     }
 
     @Override
-    public String inspectMeat(String batchId, String result) throws GatewayException {
-        return submit("inspectMeat", batchId, result);
+    public String inspectMeat(String fabricMspId, String batchId, String result) throws GatewayException {
+        return submit(fabricMspId, "inspectMeat", batchId, result);
     }
 
     @Override
-    public String acceptTransport(String batchId, String transportInfo) throws GatewayException {
-        return submit("acceptTransport", batchId, transportInfo);
+    public String acceptTransport(String fabricMspId, String batchId, String transportInfo) throws GatewayException {
+        return submit(fabricMspId, "acceptTransport", batchId, transportInfo);
     }
 
     @Override
-    public String deliverToSlaughter(String batchId) throws GatewayException {
-        return submit("deliverToSlaughter", batchId);
+    public String deliverToSlaughter(String fabricMspId, String batchId) throws GatewayException {
+        return submit(fabricMspId, "deliverToSlaughter", batchId);
     }
 
     @Override
-    public String transportToRetail(String batchId, String transportInfo) throws GatewayException {
-        return submit("transportToRetail", batchId, transportInfo);
+    public String transportToRetail(String fabricMspId, String batchId, String transportInfo) throws GatewayException {
+        return submit(fabricMspId, "transportToRetail", batchId, transportInfo);
     }
 
     @Override
-    public String deliverToRetail(String batchId) throws GatewayException {
-        return submit("deliverToRetail", batchId);
+    public String deliverToRetail(String fabricMspId, String batchId) throws GatewayException {
+        return submit(fabricMspId, "deliverToRetail", batchId);
     }
 
     @Override
-    public String receiveAtSlaughter(String batchId, String slaughterId) throws GatewayException {
-        return submit("receiveAtSlaughter", batchId, slaughterId);
+    public String receiveAtSlaughter(String fabricMspId, String batchId, String slaughterId) throws GatewayException {
+        return submit(fabricMspId, "receiveAtSlaughter", batchId, slaughterId);
     }
 
     @Override
-    public String recordSlaughter(String batchId, String slaughterInfo) throws GatewayException {
-        return submit("recordSlaughter", batchId, slaughterInfo);
+    public String recordSlaughter(String fabricMspId, String batchId, String slaughterInfo) throws GatewayException {
+        return submit(fabricMspId, "recordSlaughter", batchId, slaughterInfo);
     }
 
     @Override
-    public String packageMeat(String batchId, String packageInfo) throws GatewayException {
-        return submit("packageMeat", batchId, packageInfo);
+    public String packageMeat(String fabricMspId, String batchId, String packageInfo) throws GatewayException {
+        return submit(fabricMspId, "packageMeat", batchId, packageInfo);
     }
 
     @Override
-    public String transferToWholesale(String batchId) throws GatewayException {
-        return submit("transferToWholesale", batchId);
+    public String transferToWholesale(String fabricMspId, String batchId) throws GatewayException {
+        return submit(fabricMspId, "transferToWholesale", batchId);
     }
 
     @Override
-    public String receiveWholesale(String batchId, String wholesaleId) throws GatewayException {
-        return submit("receiveWholesale", batchId, wholesaleId);
+    public String receiveWholesale(String fabricMspId, String batchId, String wholesaleId) throws GatewayException {
+        return submit(fabricMspId, "receiveWholesale", batchId, wholesaleId);
     }
 
     @Override
-    public String receiveRetail(String batchId, String retailId) throws GatewayException {
-        return submit("receiveRetail", batchId, retailId);
+    public String receiveRetail(String fabricMspId, String batchId, String retailId) throws GatewayException {
+        return submit(fabricMspId, "receiveRetail", batchId, retailId);
     }
 
     @Override
-    public String putOnShelf(String batchId) throws GatewayException {
-        return submit("putOnShelf", batchId);
+    public String putOnShelf(String fabricMspId, String batchId) throws GatewayException {
+        return submit(fabricMspId, "putOnShelf", batchId);
     }
 
     @Override
-    public String sellProduct(String batchId) throws GatewayException {
-        return submit("sellProduct", batchId);
+    public String sellProduct(String fabricMspId, String batchId) throws GatewayException {
+        return submit(fabricMspId, "sellProduct", batchId);
     }
 
     @Override
-    public String suspendBatch(String batchId, String reason) throws GatewayException {
-        return submit("suspendBatch", batchId, reason);
+    public String suspendBatch(String fabricMspId, String batchId, String reason) throws GatewayException {
+        return submit(fabricMspId, "suspendBatch", batchId, reason);
     }
 
     @Override
-    public String recallBatch(String batchId, String reason) throws GatewayException {
-        return submit("recallBatch", batchId, reason);
+    public String recallBatch(String fabricMspId, String batchId, String reason) throws GatewayException {
+        return submit(fabricMspId, "recallBatch", batchId, reason);
     }
 
     @Override
-    public String releaseBatch(String batchId, String targetStatus) throws GatewayException {
-        return submit("releaseBatch", batchId, targetStatus);
+    public String releaseBatch(String fabricMspId, String batchId, String targetStatus) throws GatewayException {
+        return submit(fabricMspId, "releaseBatch", batchId, targetStatus);
     }
 }

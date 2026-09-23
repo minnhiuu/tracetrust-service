@@ -1,151 +1,105 @@
 package iuh.fit.ktpm18a.config;
 
-import io.grpc.ChannelCredentials;
-import io.grpc.Grpc;
-import io.grpc.ManagedChannel;
-import io.grpc.TlsChannelCredentials;
-import org.hyperledger.fabric.client.Contract;
-import org.hyperledger.fabric.client.Gateway;
-import org.hyperledger.fabric.client.Hash;
-import org.hyperledger.fabric.client.Network;
-import org.hyperledger.fabric.client.identity.Identities;
-import org.hyperledger.fabric.client.identity.Identity;
-import org.hyperledger.fabric.client.identity.Signer;
-import org.hyperledger.fabric.client.identity.Signers;
-import org.hyperledger.fabric.client.identity.X509Identity;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
+import iuh.fit.ktpm18a.fabric.FabricOrg;
+import lombok.Data;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.security.InvalidKeyException;
-import java.security.cert.CertificateException;
-import java.util.concurrent.TimeUnit;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
+@Data
 @Configuration
+@ConfigurationProperties(prefix = "fabric")
 public class FabricGatewayConfig {
 
-    @Value("${fabric.msp-id}")
     private String mspId;
-
-    @Value("${fabric.channel-name}")
     private String channelName;
-
-    @Value("${fabric.chaincode-name}")
     private String chaincodeName;
-
-    @Value("${fabric.peer-endpoint}")
     private String peerEndpoint;
-
-    @Value("${fabric.peer-host-override}")
     private String peerHostOverride;
-
-    @Value("${fabric.cert-path}")
     private String certPath;
-
-    @Value("${fabric.key-path}")
     private String keyPath;
-
-    @Value("${fabric.tls-cert-path}")
     private String tlsCertPath;
+    private Map<String, FabricOrg> organizations = new HashMap<>();
 
-    @Bean
-    public ManagedChannel fabricGrpcChannel() throws IOException {
-        ChannelCredentials credentials = TlsChannelCredentials
-                .newBuilder()
-                .trustManager(Path.of(tlsCertPath).toFile())
-                .build();
-
-        return Grpc.newChannelBuilder(
-                        peerEndpoint,
-                        credentials
-                )
-                .overrideAuthority(peerHostOverride)
-                .build();
+    public String getDefaultMspId() {
+        return mspId;
     }
 
-    @Bean
-    public Identity fabricIdentity()
-            throws IOException, CertificateException {
-
-        try (BufferedReader reader = Files.newBufferedReader(
-                Path.of(certPath),
-                StandardCharsets.UTF_8
-        )) {
-            return new X509Identity(
-                    mspId,
-                    Identities.readX509Certificate(reader)
-            );
+    public FabricOrg getOrganization(String requestedMspId) {
+        String effectiveMspId = normalizeMspId(requestedMspId);
+        if (effectiveMspId == null || effectiveMspId.isBlank()) {
+            throw new IllegalArgumentException("Fabric MSP ID is required");
         }
-    }
 
-    @Bean
-    public Signer fabricSigner()
-            throws IOException, InvalidKeyException {
+        FabricOrg configuredOrg = findConfiguredOrganization(effectiveMspId);
 
-        try (BufferedReader reader = Files.newBufferedReader(
-                Path.of(keyPath),
-                StandardCharsets.UTF_8
-        )) {
-            return Signers.newPrivateKeySigner(
-                    Identities.readPrivateKey(reader)
-            );
+        if (configuredOrg != null) {
+            return mergeWithMspId(effectiveMspId, configuredOrg);
         }
+
+        if (mspId != null && mspId.equalsIgnoreCase(effectiveMspId)) {
+            return legacyDefaultOrganization();
+        }
+
+        throw new IllegalArgumentException("Fabric organization is not configured: " + effectiveMspId);
     }
 
-    @Bean
-    public Gateway fabricGateway(
-            ManagedChannel fabricGrpcChannel,
-            Identity fabricIdentity,
-            Signer fabricSigner
-    ) {
-        return Gateway.newInstance()
-                .identity(fabricIdentity)
-                .signer(fabricSigner)
-                .hash(Hash.SHA256)
-                .connection(fabricGrpcChannel)
-                .evaluateOptions(options ->
-                        options.withDeadlineAfter(
-                                5,
-                                TimeUnit.SECONDS
-                        )
-                )
-                .endorseOptions(options ->
-                        options.withDeadlineAfter(
-                                15,
-                                TimeUnit.SECONDS
-                        )
-                )
-                .submitOptions(options ->
-                        options.withDeadlineAfter(
-                                5,
-                                TimeUnit.SECONDS
-                        )
-                )
-                .commitStatusOptions(options ->
-                        options.withDeadlineAfter(
-                                1,
-                                TimeUnit.MINUTES
-                        )
-                )
-                .connect();
+    public String normalizeMspId(String requestedMspId) {
+        if (requestedMspId == null || requestedMspId.isBlank()) {
+            return mspId;
+        }
+        return requestedMspId.trim();
     }
 
-    @Bean
-    public Network fabricNetwork(
-            Gateway fabricGateway
-    ) {
-        return fabricGateway.getNetwork(channelName);
+    private FabricOrg findConfiguredOrganization(String requestedMspId) {
+        if (organizations == null || organizations.isEmpty()) {
+            return null;
+        }
+
+        FabricOrg exactMatch = organizations.get(requestedMspId);
+        if (exactMatch != null) {
+            return exactMatch;
+        }
+
+        String normalizedKey = requestedMspId.toLowerCase(Locale.ROOT);
+        for (Map.Entry<String, FabricOrg> entry : organizations.entrySet()) {
+            FabricOrg org = entry.getValue();
+            if (entry.getKey().equalsIgnoreCase(requestedMspId)
+                    || org.getMspId() != null && org.getMspId().equalsIgnoreCase(requestedMspId)
+                    || entry.getKey().equalsIgnoreCase(normalizedKey)) {
+                return org;
+            }
+        }
+
+        return null;
     }
 
-    @Bean
-    public Contract meatContract(
-            Network fabricNetwork
-    ) {
-        return fabricNetwork.getContract(chaincodeName);
+    private FabricOrg mergeWithMspId(String requestedMspId, FabricOrg configuredOrg) {
+        String effectiveMspId = configuredOrg.getMspId() != null && !configuredOrg.getMspId().isBlank()
+                ? configuredOrg.getMspId()
+                : requestedMspId;
+
+        return FabricOrg.builder()
+                .mspId(effectiveMspId)
+                .peerEndpoint(configuredOrg.getPeerEndpoint())
+                .peerHostOverride(configuredOrg.getPeerHostOverride())
+                .certPath(configuredOrg.getCertPath())
+                .keyPath(configuredOrg.getKeyPath())
+                .tlsCertPath(configuredOrg.getTlsCertPath())
+                .build();
+    }
+
+    private FabricOrg legacyDefaultOrganization() {
+        return FabricOrg.builder()
+                .mspId(mspId)
+                .peerEndpoint(peerEndpoint)
+                .peerHostOverride(peerHostOverride)
+                .certPath(certPath)
+                .keyPath(keyPath)
+                .tlsCertPath(tlsCertPath)
+                .build();
     }
 }

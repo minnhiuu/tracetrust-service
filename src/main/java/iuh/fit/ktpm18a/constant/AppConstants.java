@@ -18,6 +18,8 @@ public final class AppConstants {
             "/v3/api-docs/**",
             "/swagger-ui/**",
             "/swagger-ui.html",
+            "/public/trace/**",
+            "/api/v1/public/trace/**",
             "/api/v1/signatures/**",
             "/signatures/**"
     };

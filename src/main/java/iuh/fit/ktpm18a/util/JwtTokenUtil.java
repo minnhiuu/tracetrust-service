@@ -34,6 +34,10 @@ public class JwtTokenUtil {
 
     public String generateToken(Account account) {
         Map<String, Object> claims = new HashMap<>();
+        claims.put("accountId", account.getId());
+        claims.put("organizationId", account.getOrganizationId());
+        claims.put("organizationCode", account.getOrganizationCode());
+        claims.put("roleInOrganization", account.getRoleInOrganization());
         return createToken(claims, account.getEmail(), jwtAccessExpirationMs);
     }
 

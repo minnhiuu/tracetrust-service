@@ -44,6 +44,66 @@ spring.data.mongodb.uri=mongodb://localhost:27017/tracetrust_db
 jwt.secret=5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437
 jwt.access-expiration-ms=3600000
 jwt.refresh-expiration-ms=604800000
+
+# QR trace URL embedded in generated QR codes
+trace.web-base-url=http://localhost:5173
+```
+
+### Email notification for organization registration
+
+When a Regulator approves an organization registration, TraceTrust creates the representative account and sends the login information to the registered representative email. Rejected registrations also receive an email with the review note.
+
+Email is disabled by default so local demo flows do not fail when SMTP is not configured. Enable it with:
+
+```properties
+APP_MAIL_ENABLED=true
+APP_MAIL_FROM=your-sender@example.com
+APP_LOGIN_URL=http://localhost:3000/login
+
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-sender@example.com
+MAIL_PASSWORD=your-app-password
+MAIL_SMTP_AUTH=true
+MAIL_SMTP_STARTTLS_ENABLE=true
+```
+
+For local testing without sending real email, run a local SMTP inbox such as Mailpit and open `http://localhost:8025`:
+
+```powershell
+docker run --rm -p 1025:1025 -p 8025:8025 axllent/mailpit
+$env:APP_MAIL_ENABLED="true"
+$env:MAIL_HOST="localhost"
+$env:MAIL_PORT="1025"
+```
+
+---
+
+## QR Trace Flow
+
+Generate and save a QR code after the batch reaches `PACKAGED`:
+
+```text
+POST /api/v1/batches/{batchId}/qr-code
+Authorization: Bearer <slaughter-token>
+```
+
+Read the saved QR code without login:
+
+```text
+GET /api/v1/public/trace/{batchId}/qr-code
+```
+
+The QR content points to:
+
+```text
+{trace.web-base-url}/trace/{batchId}
+```
+
+For phone testing, set `TRACE_WEB_BASE_URL` to the computer LAN URL, for example:
+
+```text
+TRACE_WEB_BASE_URL=http://192.168.1.10:5173
 ```
 
 ---

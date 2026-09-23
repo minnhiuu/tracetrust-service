@@ -3,6 +3,7 @@ package iuh.fit.ktpm18a.controller;
 import iuh.fit.ktpm18a.dto.request.SignatureSignRequest;
 import iuh.fit.ktpm18a.dto.request.SignatureVerifyRequest;
 import iuh.fit.ktpm18a.dto.response.ApiResponse;
+import iuh.fit.ktpm18a.dto.response.SignatureEvidenceResponse;
 import iuh.fit.ktpm18a.dto.response.SignatureSignResponse;
 import iuh.fit.ktpm18a.dto.response.SignatureVerifyResponse;
 import iuh.fit.ktpm18a.service.SignatureService;
@@ -20,6 +21,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/signatures")
@@ -39,6 +42,11 @@ public class SignatureController {
     public ApiResponse<SignatureVerifyResponse> verifySignature(@RequestBody @Valid SignatureVerifyRequest request) {
         SignatureVerifyResponse response = signatureService.verifySignature(request);
         return ApiResponse.success("Signature verification completed", response);
+    }
+
+    @GetMapping("/batches/{batchId}")
+    public ApiResponse<List<SignatureEvidenceResponse>> getBatchEvidence(@PathVariable String batchId) {
+        return ApiResponse.success(signatureService.getBatchEvidence(batchId));
     }
 
     @GetMapping("/download/{transactionId}")

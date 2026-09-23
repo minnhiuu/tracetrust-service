@@ -20,7 +20,17 @@ public class Account extends BaseEntity {
     @Indexed(unique = true)
     private String email;
     private String password;
+    private String fullName;
+    private String phone;
     private String employeeId;
     private List<String> groupIds;
+    private String organizationId;
+    private String organizationCode;
+    private String roleInOrganization;
+    private String smartCaUserId;
+    private String smartCaCertificateSerial;
+    private String smartCaCertificateSubject;
+    private String smartCaCertificateFingerprint;
+    private SmartCaStatus smartCaStatus;
     private String refreshToken;
 }

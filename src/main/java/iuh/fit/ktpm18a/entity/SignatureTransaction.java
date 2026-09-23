@@ -25,7 +25,23 @@ public class SignatureTransaction extends BaseEntity {
     private String documentTitle;
     private String hash;
     private String signature;
+    private String signatureHash;
     private String certificate;
+    private String provider;
+    private String signaturePurpose;
+    private String action;
+    @Indexed
+    private String batchId;
+    private String signerAccountId;
+    private String signerEmail;
+    private String organizationId;
+    private String organizationCode;
+    private String organizationName;
+    private String fabricMspId;
+    private String certificateSerial;
+    private String certificateSubject;
+    private String businessPayload;
+    private String businessPayloadHash;
     private String signatureStatus; // e.g., SIGNED, FAILED
     private String pdfPath;
     private LocalDateTime signedTime;

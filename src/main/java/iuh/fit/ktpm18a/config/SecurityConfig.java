@@ -12,7 +12,10 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import iuh.fit.ktpm18a.constant.AppConstants;
 import iuh.fit.ktpm18a.security.JwtAuthenticationFilter;
+import iuh.fit.ktpm18a.security.RestAccessDeniedHandler;
+import iuh.fit.ktpm18a.security.RestAuthenticationEntryPoint;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
@@ -28,18 +31,24 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthFilter;
+    private final RestAuthenticationEntryPoint restAuthenticationEntryPoint;
+    private final RestAccessDeniedHandler restAccessDeniedHandler;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.cors(cors -> cors.configurationSource(corsConfigurationSource()));
 
         httpSecurity.authorizeHttpRequests(request -> request
+                .requestMatchers(HttpMethod.POST, "/organization-registrations", "/api/v1/organization-registrations").permitAll()
                 .requestMatchers(AppConstants.PUBLIC_ENDPOINTS).permitAll()
-                .requestMatchers("/batches", "/batches/**", "/api/**").permitAll()
                 .anyRequest().authenticated());
 
         httpSecurity.sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+
+        httpSecurity.exceptionHandling(exception -> exception
+                .authenticationEntryPoint(restAuthenticationEntryPoint)
+                .accessDeniedHandler(restAccessDeniedHandler));
 
         httpSecurity.csrf(AbstractHttpConfigurer::disable);
 

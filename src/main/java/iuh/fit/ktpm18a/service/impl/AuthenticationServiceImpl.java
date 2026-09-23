@@ -8,6 +8,7 @@ import iuh.fit.ktpm18a.entity.Account;
 import iuh.fit.ktpm18a.exception.AppException;
 import iuh.fit.ktpm18a.exception.ErrorCode;
 import iuh.fit.ktpm18a.repository.AccountRepository;
+import iuh.fit.ktpm18a.repository.OrganizationRepository;
 import iuh.fit.ktpm18a.service.AuthenticationService;
 import iuh.fit.ktpm18a.util.JwtTokenUtil;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ import iuh.fit.ktpm18a.dto.request.RefreshRequest;
 public class AuthenticationServiceImpl implements AuthenticationService {
 
     AccountRepository accountRepository;
+    OrganizationRepository organizationRepository;
     PasswordEncoder passwordEncoder;
     JwtTokenUtil jwtTokenUtil;
 
@@ -43,10 +45,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         account.setRefreshToken(refreshToken);
         accountRepository.save(account);
 
-        return AuthenticationResponse.builder()
-                .token(token)
-                .refreshToken(refreshToken)
-                .build();
+        return buildAuthenticationResponse(account, token, refreshToken);
     }
 
     @Override
@@ -79,9 +78,28 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         account.setRefreshToken(newRefreshToken);
         accountRepository.save(account);
 
+        return buildAuthenticationResponse(account, newToken, newRefreshToken);
+    }
+
+    private AuthenticationResponse buildAuthenticationResponse(Account account, String token, String refreshToken) {
+        String fabricMspId = null;
+        if (account.getOrganizationId() != null && !account.getOrganizationId().isBlank()) {
+            fabricMspId = organizationRepository.findById(account.getOrganizationId())
+                    .map(organization -> organization.getFabricMspId())
+                    .orElse(null);
+        }
+
         return AuthenticationResponse.builder()
-                .token(newToken)
-                .refreshToken(newRefreshToken)
+                .token(token)
+                .refreshToken(refreshToken)
+                .accountId(account.getId())
+                .email(account.getEmail())
+                .fullName(account.getFullName())
+                .organizationId(account.getOrganizationId())
+                .organizationCode(account.getOrganizationCode())
+                .roleInOrganization(account.getRoleInOrganization())
+                .fabricMspId(fabricMspId)
+                .smartCaStatus(account.getSmartCaStatus() != null ? account.getSmartCaStatus().name() : null)
                 .build();
     }
 }
