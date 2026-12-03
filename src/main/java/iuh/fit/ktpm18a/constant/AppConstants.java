@@ -20,6 +20,8 @@ public final class AppConstants {
             "/swagger-ui.html",
             "/public/trace/**",
             "/api/v1/public/trace/**",
+            "/public/quality-alerts",
+            "/api/v1/public/quality-alerts",
             "/api/v1/signatures/**",
             "/signatures/**"
     };

@@ -12,6 +12,7 @@ import java.time.Instant;
 public class TransportOrderResponse {
     private String id;
     private String batchId;
+    private String contractId;
     private String requestedByOrgId;
     private String requestedByOrgCode;
     private String requestedByOrgName;

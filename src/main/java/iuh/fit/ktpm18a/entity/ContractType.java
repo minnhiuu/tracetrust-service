@@ -1,0 +1,10 @@
+package iuh.fit.ktpm18a.entity;
+
+public enum ContractType {
+    FARM_TO_SLAUGHTER,
+    SLAUGHTER_TO_WHOLESALE,
+    WHOLESALE_TO_RETAIL,
+    FARM_TO_EXTERNAL_BUYER,
+    SLAUGHTER_TO_EXTERNAL_BUYER,
+    WHOLESALE_TO_EXTERNAL_BUYER
+}

@@ -15,6 +15,7 @@ import iuh.fit.ktpm18a.repository.TransportOrderRepository;
 import iuh.fit.ktpm18a.service.FabricAccessService;
 import iuh.fit.ktpm18a.service.FabricBatchService;
 import iuh.fit.ktpm18a.service.SignatureService;
+import iuh.fit.ktpm18a.service.SupplyContractService;
 import iuh.fit.ktpm18a.service.TransportOrderService;
 import lombok.RequiredArgsConstructor;
 import org.hyperledger.fabric.client.GatewayException;
@@ -41,6 +42,7 @@ public class TransportOrderServiceImpl implements TransportOrderService {
     private final FabricAccessService fabricAccessService;
     private final FabricBatchService fabricBatchService;
     private final SignatureService signatureService;
+    private final SupplyContractService supplyContractService;
 
     @Override
     public TransportOrderResponse create(CreateTransportOrderRequest request) throws GatewayException {
@@ -59,6 +61,14 @@ public class TransportOrderServiceImpl implements TransportOrderService {
                 destinationType
         );
         requireAllowedDestination(requesterMspId, destinationType);
+        String contractId = supplyContractService.requireActiveContractForTransfer(
+                request.getBatchId(),
+                destinationType,
+                request.getContractId(),
+                requesterOrganization,
+                destinationOrganization,
+                transportOrganization
+        );
 
         fabricBatchService.getBatch(requesterMspId, request.getBatchId());
         if (destinationType == TransportDestinationType.SLAUGHTER) {
@@ -73,6 +83,7 @@ public class TransportOrderServiceImpl implements TransportOrderService {
 
         TransportOrder order = TransportOrder.builder()
                 .batchId(request.getBatchId())
+                .contractId(contractId)
                 .requestedByOrgId(requesterOrganization.getId())
                 .requestedByOrgCode(requesterOrganization.getCode())
                 .requestedByOrgName(requesterOrganization.getName())
@@ -291,6 +302,7 @@ public class TransportOrderServiceImpl implements TransportOrderService {
         return TransportOrderResponse.builder()
                 .id(order.getId())
                 .batchId(order.getBatchId())
+                .contractId(order.getContractId())
                 .requestedByOrgId(order.getRequestedByOrgId())
                 .requestedByOrgCode(order.getRequestedByOrgCode())
                 .requestedByOrgName(order.getRequestedByOrgName())

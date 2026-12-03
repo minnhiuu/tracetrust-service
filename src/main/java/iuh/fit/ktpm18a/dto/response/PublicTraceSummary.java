@@ -37,4 +37,11 @@ public class PublicTraceSummary {
     private String wholesaleId;
     private String retailId;
     private String recallReason;
+    private boolean chainExited;
+    private String chainExitReason;
+    private String externalBuyerName;
+    private String externalBuyerTaxCode;
+    private String externalSaleContractId;
+    private String externalSaleAt;
+    private String statusBeforeExternalSale;
 }

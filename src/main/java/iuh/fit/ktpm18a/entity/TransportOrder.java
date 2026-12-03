@@ -19,6 +19,8 @@ import java.time.Instant;
 public class TransportOrder extends BaseEntity {
     @Indexed
     private String batchId;
+    @Indexed
+    private String contractId;
 
     @Indexed
     private String requestedByOrgId;

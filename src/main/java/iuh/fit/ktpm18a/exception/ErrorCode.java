@@ -26,6 +26,7 @@ public enum ErrorCode {
     BATCH_NOT_FOUND(3001, "Batch not found", HttpStatus.NOT_FOUND),
     FABRIC_TRANSACTION_FAILED(3002, "Fabric transaction failed", HttpStatus.BAD_GATEWAY),
     TRACE_DATA_UNAVAILABLE(3003, "Trace data is temporarily unavailable", HttpStatus.SERVICE_UNAVAILABLE),
+    BATCH_ALREADY_EXITED_CHAIN(3004, "Batch has already exited the TraceTrust chain", HttpStatus.BAD_REQUEST),
     QR_CODE_NOT_FOUND(3101, "QR code has not been generated for this batch", HttpStatus.NOT_FOUND),
     QR_CODE_STATUS_INVALID(3102, "QR code can only be generated from PACKAGED status onward", HttpStatus.BAD_REQUEST),
     QR_CODE_GENERATION_FAILED(3103, "QR code generation failed", HttpStatus.INTERNAL_SERVER_ERROR),
@@ -43,6 +44,20 @@ public enum ErrorCode {
     TRANSPORT_ORDER_ORGANIZATION_INVALID(3402, "Selected organization is invalid for this transport order", HttpStatus.BAD_REQUEST),
     TRANSPORT_ORDER_NOT_ASSIGNED(3403, "Only the assigned organization can update this transport order", HttpStatus.FORBIDDEN),
     TRANSPORT_ORDER_STATUS_INVALID(3404, "Transport order status does not allow this operation", HttpStatus.BAD_REQUEST),
+    CONTRACT_NOT_FOUND(3501, "Supply contract not found", HttpStatus.NOT_FOUND),
+    CONTRACT_ORGANIZATION_INVALID(3502, "Selected organization is invalid for this contract", HttpStatus.BAD_REQUEST),
+    CONTRACT_STATUS_INVALID(3503, "Contract status does not allow this operation", HttpStatus.BAD_REQUEST),
+    CONTRACT_PARTY_REQUIRED(3504, "Only a contract party can perform this operation", HttpStatus.FORBIDDEN),
+    CONTRACT_SIGNATURE_REQUIRED(3505, "Contract requires all mandatory party signatures", HttpStatus.BAD_REQUEST),
+    CONTRACT_DOCUMENT_REQUIRED(3506, "Contract requires a verified paper document", HttpStatus.BAD_REQUEST),
+    CONTRACT_DOCUMENT_NOT_FOUND(3507, "Contract document not found", HttpStatus.NOT_FOUND),
+    CONTRACT_DOCUMENT_INVALID(3508, "Contract document is invalid", HttpStatus.BAD_REQUEST),
+    CONTRACT_ACTIVE_REQUIRED(3509, "An active supply contract is required before this transfer", HttpStatus.BAD_REQUEST),
+    QUALITY_ALERT_NOT_FOUND(3601, "Quality alert not found", HttpStatus.NOT_FOUND),
+    QUALITY_ALERT_INVALID(3602, "Quality alert is invalid", HttpStatus.BAD_REQUEST),
+    QUALITY_ALERT_BATCH_REQUIRED(3603, "Batch ID is required for quality alert", HttpStatus.BAD_REQUEST),
+    QUALITY_ALERT_DESCRIPTION_REQUIRED(3604, "Quality alert description is required", HttpStatus.BAD_REQUEST),
+    QUALITY_ALERT_STATUS_INVALID(3605, "Quality alert status does not allow this operation", HttpStatus.BAD_REQUEST),
     ;
 
     ErrorCode(int code, String message, HttpStatusCode statusCode) {

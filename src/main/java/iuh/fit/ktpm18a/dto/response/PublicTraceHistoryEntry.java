@@ -20,4 +20,6 @@ public class PublicTraceHistoryEntry {
     private String slaughterInfo;
     private String packageInfo;
     private String recallReason;
+    private String externalBuyerName;
+    private String chainExitReason;
 }
